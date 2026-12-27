@@ -275,10 +275,17 @@ const App = () => {
     },
   ]);
 
+  const delProd = (id) => {
+    const newproductdata = productdata.filter((product) => product.id !== id);
+    setproductdata(newproductdata);
+  };
+
   return (
-    <div className=" min-h-screen w-full p-4 bg-gray-800  ">
-      <div>
-        <Card data={productdata} />
+    <div className=" min-h-screen w-full p-4 bg-gray-600  ">
+      <div className="flex flex-wrap gap-3 space-x-5">
+        {productdata.map((elem) => {
+          return <Card data={elem} ondelete={delProd} />;
+        })}
       </div>
     </div>
   );

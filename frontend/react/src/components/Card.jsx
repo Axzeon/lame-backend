@@ -1,22 +1,23 @@
 import React from "react";
 
-const Card = ({ data }) => {
+const Card = ({ data, ondelete }) => {
   return (
-    <div className="h-100 w-70 border-2 py-2 flex flex-col content-center bg-blue-200  ">
-      <div className="">
-        <img
-          className=" h-70 w-70 object-contain"
-          src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTBdZ87fK7XJ_iRWKzDWYLBuOXbq5EKdl3uM6CFtQJIwuuDwK7SYOp0SK8&s=10"
-          alt=""
-        />
+    <div className="  border-5 border-black rounded-xl p-2 flex flex-col content-center bg-blue-50  ">
+      <div className="  w-60  ">
+        <img className=" h-70 " src={data.image} alt="" />
       </div>
-      <h1>title</h1>
-      <h2>price</h2>
-      <p>description</p>
-      <h2>category</h2>
-      <button onClick={() => console.log(data)} className="  bg-red-400">
-        delete
-      </button>
+      <div>
+        <h1 className="font-semibold">{data.title.substring(0, 10)}</h1>
+        <h2 className="text-green-700 font-bold">{data.price}</h2>
+        <p>{data.description.substring(0, 15)}</p>
+        <h2>{data.category}</h2>
+        <button
+          onClick={() => ondelete(data.id)}
+          className=" p-2 bg-red-400 font-bold"
+        >
+          delete
+        </button>
+      </div>
     </div>
   );
 };
